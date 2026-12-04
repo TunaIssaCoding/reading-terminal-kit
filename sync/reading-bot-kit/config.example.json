@@ -1,0 +1,11 @@
+{
+  "workshop": "/path/to/reading-library",
+  "data_repo": "/path/to/reading-data",
+  "branch": "main",
+  "timezone": "UTC",
+  "pdf": true,
+  "chrome_channel": "chrome",
+  "source_labels": {"x-bookmarks": "X bookmark"},
+  "paid_publications": {},
+  "paid_hosts": {}
+}

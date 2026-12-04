@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.DS_Store
+library-draft.json
+reading-library-*.json
+sync/reading-bot-kit/config.json

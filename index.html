@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' https: blob: data:; connect-src 'self' https://api.github.com blob:; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Reading Terminal</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#181a18">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body class="auth-blocked">
+  <section id="lock-screen" class="auth-screen" aria-labelledby="lock-title">
+    <div class="auth-card">
+      <p class="section-eyebrow">YOUR PRIVATE READING ROOM</p>
+      <h1 id="lock-title">Reading terminal</h1>
+      <p>Locked. Unlock to open your library.</p>
+      <form id="unlock-form">
+        <label for="unlock-password">Password</label>
+        <input id="unlock-password" type="password" autocomplete="current-password" required>
+        <button id="unlock-submit" type="submit" class="primary" disabled>Unlock</button>
+        <button id="unlock-passkey" type="button" hidden>Unlock with passkey</button>
+        <label class="check-label"><input id="unlock-remember" type="checkbox" checked>Remember this device</label>
+        <p class="field-help">Only on a trusted device. Anyone using this browser profile can open your remembered library.</p>
+      </form>
+      <p id="unlock-error" role="alert"></p>
+      <button id="unlock-retry" hidden>Retry loading vault</button>
+      <p><a href="#demo" data-demo>Explore the demo</a></p>
+      <details id="lock-other-options"><summary>Other options</summary>
+        <p><a href="#setup">Set up a vault</a></p>
+        <p><a href="#replace">Replace vault</a></p>
+      </details>
+    </div>
+  </section>
+  <section id="welcome-screen" class="auth-screen" aria-labelledby="welcome-title" hidden>
+    <div class="auth-card">
+      <p class="section-eyebrow">A QUIET PLACE TO READ</p>
+      <h1 id="welcome-title">Reading terminal</h1>
+      <p>Read what you save, highlight it and keep notes beside it. Your library lives on this device: no account, no sign-up.</p>
+      <button type="button" class="primary" data-local>Start my library</button>
+      <p><a href="#demo" data-demo>Look around the demo first</a></p>
+      <p class="field-help">To fill it, give your AI the <a href="https://github.com/TunaIssaCoding/reading-terminal-kit/blob/main/AI-SETUP.md" target="_blank" rel="noopener noreferrer">setup guide</a>. It turns your Substack, X bookmarks and saved links into a library file that you drop in here.</p>
+      <details id="welcome-sync"><summary>Sync across devices instead</summary>
+        <p class="field-help">Keeps your library in a private GitHub repository, so your phone and computer share it. Needs a GitHub account.</p>
+        <p><a href="#setup">Set up sync with GitHub</a></p>
+      </details>
+    </div>
+  </section>
+  <section id="setup-screen" class="auth-screen" aria-labelledby="setup-title" hidden>
+    <div class="auth-card">
+      <p class="section-eyebrow">A KEY TO YOUR LIBRARY</p>
+      <h1 id="setup-title">Set up a vault</h1>
+      <p>Set a password backup, then add a passkey in Settings for everyday unlocking.</p>
+      <p id="setup-existing" hidden>A vault already exists. Setup will not overwrite it. <a href="#replace">Replace vault</a> if you need a new password and keys.</p>
+      <div id="setup-form-host"><div id="vault-form-content">
+      <form id="setup-form">
+        <label for="setup-token">GitHub access token</label>
+        <input id="setup-token" type="password" autocomplete="off" spellcheck="false" required>
+        <p class="field-help">Fine-grained token with Contents read and write on reading-data and reading-terminal. It is encrypted in this browser and never sent anywhere except GitHub.</p>
+        <label for="setup-password">New password</label>
+        <input id="setup-password" type="password" autocomplete="new-password" minlength="12" required aria-describedby="setup-strength">
+        <p id="setup-strength" class="field-help" aria-live="polite">Use 4 or 5 random words.</p>
+        <label for="setup-confirm">Confirm password</label>
+        <input id="setup-confirm" type="password" autocomplete="new-password" minlength="12" required>
+        <details><summary>Repositories</summary>
+          <label for="setup-owner">GitHub owner</label><input id="setup-owner" value="" placeholder="your GitHub username" required autocomplete="off">
+          <label for="setup-repo">Private repository</label><input id="setup-repo" value="reading-data" required autocomplete="off">
+          <label for="setup-branch">Data branch</label><input id="setup-branch" value="main" required autocomplete="off">
+          <label for="setup-site-repo">Site repository</label><input id="setup-site-repo" value="reading-terminal" required autocomplete="off">
+          <label for="setup-site-branch">Site branch</label><input id="setup-site-branch" value="main" required autocomplete="off">
+        </details>
+        <label class="check-label"><input id="setup-remember" type="checkbox" checked>Remember this device</label>
+        <div id="replace-fields" hidden>
+          <label for="replace-confirm">Type REPLACE to confirm</label>
+          <input id="replace-confirm" autocomplete="off" spellcheck="false" required disabled aria-describedby="replace-warning">
+        </div>
+        <button id="setup-submit" class="primary" type="submit">Create vault and unlock</button>
+      </form>
+      <p id="setup-status" role="status"></p>
+      <p id="setup-error" role="alert"></p>
+      </div></div>
+      <p><a href="#demo" data-demo>Explore the demo</a> · <a href="#" id="setup-back" data-auth-back>Back to unlock</a></p>
+    </div>
+  </section>
+  <section id="replace-screen" class="auth-screen" aria-labelledby="replace-title" hidden>
+    <div class="auth-card">
+      <p class="section-eyebrow">A NEW KEY TO YOUR LIBRARY</p>
+      <h1 id="replace-title">Replace vault</h1>
+      <p id="replace-warning">Replacement is irreversible: existing passkeys will stop working. Other remembered devices will lock when they see the new vault. You do not need the old password to replace it.</p>
+      <p>Set a new password backup and enter REPLACE exactly before publishing a replacement.</p>
+      <div id="replace-form-host"></div>
+      <p><a href="#setup">Set up a vault instead</a> · <a href="#" id="replace-back" data-auth-back>Back to unlock</a></p>
+      <p><a href="#demo" data-demo>Explore the demo</a></p>
+    </div>
+  </section>
+  <header class="topbar">
+    <a class="wordmark" href="#">reading<span>terminal</span><span class="cursor-mark" aria-hidden="true">_</span></a>
+    <span id="mode-badge" class="badge">DEMO</span>
+    <nav class="collection-tabs" aria-label="Collections">
+      <button type="button" data-collection="library" aria-pressed="true">Library</button>
+      <button type="button" data-collection="papers" aria-pressed="false">Papers</button>
+      <button type="button" data-collection="books" aria-pressed="false">Books &amp; textbooks</button>
+    </nav>
+    <button id="library-toggle" class="text-button" aria-label="Toggle library" aria-controls="sidebar" aria-expanded="true">Library</button>
+    <div class="topbar-spacer"></div>
+    <span id="sync-status" role="status" aria-live="polite">Opening local library…</span>
+    <button id="lock-button" class="text-button" hidden>Lock</button>
+    <button id="notes-toggle" class="text-button" aria-controls="notes-pane" aria-expanded="false">Notes</button>
+    <div class="topbar-more">
+      <button id="more-toggle" class="icon-button" aria-label="More options" aria-controls="more-menu" aria-expanded="false">⋯</button>
+      <div id="more-menu" class="topbar-menu" aria-label="More options" hidden>
+        <button id="view-toggle" aria-controls="view-menu" aria-expanded="false">View</button>
+        <div id="view-menu" aria-label="View" hidden>
+          <button id="library-density" aria-label="Library density" aria-controls="library" aria-pressed="true" title="Switch to comfortable library spacing">Compact</button>
+          <button id="theme-toggle" aria-label="Switch to light theme">Dark theme</button>
+        </div>
+        <button id="settings-open">Settings</button>
+        <button id="help-open">Help <kbd>?</kbd></button>
+        <div id="mobile-extras"></div>
+      </div>
+    </div>
+  </header>
+  <div class="workspace">
+    <aside id="sidebar" aria-label="Reading library">
+      <div class="library-tools">
+        <nav class="collection-tabs drawer-collections" aria-label="Collections">
+          <button type="button" data-collection="library" aria-pressed="true">Library</button>
+          <button type="button" data-collection="papers" aria-pressed="false">Papers</button>
+          <button type="button" data-collection="books" aria-pressed="false">Books &amp; textbooks</button>
+        </nav>
+        <div class="section-eyebrow"><span id="library-heading">YOUR LIBRARY</span> <span id="library-total">0 items</span></div>
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search your reading…" aria-label="Search title, tags, author and body"><kbd>/</kbd></label>
+        <div class="filter-row">
+          <label>Progress <select id="progress-filter"><option value="">All progress</option><option value="new">New</option><option value="reading">Reading</option><option value="finished">Finished</option><option value="let_go">Let go</option></select></label>
+          <button id="star-filter" aria-pressed="false" title="Worth coming back to">★ Keepers</button>
+          <button id="notes-filter" aria-pressed="false">✎ With notes · most recent</button>
+          <button id="short-filter" aria-pressed="false">≤ 10 min</button>
+          <label>Source <select id="source-filter"><option value="">All sources</option></select></label>
+          <button id="tag-filter" hidden></button>
+        </div>
+        <span id="search-status" role="status"></span>
+        <button id="lucky-button" type="button" title="Open a random article you haven't read">Feeling lucky</button>
+        <label class="local-only add-file-button" title="Add articles from a library file your AI made">+ Add a library file<input type="file" accept=".json,application/json" multiple data-library-file></label>
+      </div>
+      <div id="library-scroll">
+        <nav id="library" aria-label="Articles" data-density="compact"></nav>
+      </div>
+      <footer class="sidebar-footer"><span>A little attention, every day.</span><span><kbd>j</kbd> <kbd>k</kbd> navigate · <kbd>↵</kbd> open</span></footer>
+    </aside>
+    <main id="reader-pane" tabindex="-1" aria-label="Article reader">
+      <div class="reader-toolbar">
+        <span id="reader-position">THE READING ROOM</span>
+        <div class="reader-actions">
+          <span id="progress-chip" hidden></span>
+          <button id="read-toggle" hidden disabled>Mark finished · r</button>
+          <button id="reader-star" aria-label="Add Keeper — worth coming back to" title="Worth coming back to" aria-pressed="false" hidden disabled>★ Keeper · s</button>
+          <details id="reader-more" hidden><summary aria-label="Article options">⋯</summary><div class="reader-menu">
+            <button id="let-go">Let go</button>
+            <a id="open-pdf" target="_blank" rel="noopener noreferrer" hidden>Open PDF</a>
+            <a id="open-source" target="_blank" rel="noopener noreferrer" hidden>Open source</a>
+          </div></details>
+        </div>
+      </div>
+      <div id="article-header"></div>
+      <div id="article-body" class="article-body"></div>
+      <section id="local-start" class="local-start" hidden aria-labelledby="local-start-title">
+        <h2 id="local-start-title">Add your first articles</h2>
+        <p>Ask your AI to make a <strong>library file</strong> from your Substack subscriptions, your X bookmarks or links you've saved. The <a href="https://github.com/TunaIssaCoding/reading-terminal-kit/blob/main/AI-SETUP.md" target="_blank" rel="noopener noreferrer">AI setup guide</a> tells it exactly what to make. Paste the guide's link to your AI, or upload the guide itself.</p>
+        <label class="primary file-button">Choose a library file<input type="file" accept=".json,application/json" multiple data-library-file></label>
+        <p class="field-help">Or drop the file anywhere on this page. Add new files whenever your AI makes them: articles you already have are updated, never duplicated. Everything stays on this device, so use Settings → Export backup now and then.</p>
+      </section>
+      <div id="anchor-warnings" role="status"></div>
+      <section id="bot-box" hidden></section>
+      <footer class="reader-footer"><span>SELECT A PASSAGE, THEN <kbd>h</kbd> TO THINK IN THE MARGINS</span><span id="reading-progress">0%</span></footer>
+    </main>
+    <div id="notes-resizer" role="separator" aria-label="Resize notes pane" aria-orientation="vertical" tabindex="0" aria-valuemin="22" aria-valuemax="55" aria-valuenow="40"></div>
+    <aside id="notes-pane" aria-label="Your notes"><div class="notes-topline"><span>Your notes</span><span>PRIVATE NOTES <button id="notes-close" aria-label="Close notes drawer">×</button></span></div><div id="notes-content"></div></aside>
+  </div>
+  <button id="drawer-backdrop" aria-label="Close drawer" hidden></button>
+  <div id="selection-actions" class="selection-actions" role="toolbar" aria-label="Selection actions" hidden><button id="highlight-selection">Highlight <kbd>h</kbd></button><button id="send-selection">Send to notes</button><button id="copy-selection">Copy</button></div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="image-viewer" aria-label="Image viewer">
+    <img id="viewer-image" alt="">
+    <button type="button" class="viewer-close" data-close aria-label="Close image">×</button>
+    <button type="button" class="viewer-prev" aria-label="Previous image" hidden>‹</button>
+    <button type="button" class="viewer-next" aria-label="Next image" hidden>›</button>
+    <p id="viewer-count" class="viewer-count" aria-live="polite"></p>
+  </dialog>
+  <dialog id="settings-dialog" aria-labelledby="settings-title">
+    <header class="dialog-header"><div><span class="section-eyebrow">YOUR DATA, YOUR REPOSITORY</span><h2 id="settings-title">Settings</h2></div><button type="button" data-close aria-label="Close settings">×</button></header>
+    <section id="security-section">
+      <h3>Security</h3>
+      <div id="security-unavailable">
+        <p id="security-unavailable-message">Set up a vault to protect your connection with a password and passkeys.</p>
+        <p><a href="#setup" id="settings-setup">Set up a vault</a></p>
+      </div>
+      <div id="security-controls" hidden>
+      <p>Use a passkey as your primary key; keep your password as backup.</p>
+      <label for="passkey-label">Passkey label (optional)</label><input id="passkey-label" maxlength="120">
+      <button id="add-passkey" type="button">Add passkey on this device</button>
+      <p class="field-help">Some platforms ask twice: once to create the passkey, then to enable its unlock secret.</p>
+      <ul id="passkey-list"></ul>
+      <details><summary>Change password</summary>
+        <form id="change-password">
+          <label for="current-password">Current password</label><input id="current-password" type="password" autocomplete="current-password" required>
+          <label for="new-password">New password</label><input id="new-password" type="password" autocomplete="new-password" minlength="12" required aria-describedby="password-strength">
+          <p id="password-strength" class="field-help" aria-live="polite">Use 4 or 5 random words.</p>
+          <label for="confirm-password">Confirm new password</label><input id="confirm-password" type="password" autocomplete="new-password" minlength="12" required>
+          <button id="change-password-submit" type="submit">Change password</button>
+        </form>
+      </details>
+      <p id="security-status" role="status"></p>
+      </div>
+    </section>
+    <section id="backup-section">
+      <h3>Backup</h3>
+      <p>Export all user state and notes as JSON. Import merges with this library's existing notes; it never deletes them. Backups contain private text—store them securely.</p>
+      <div class="dialog-actions"><button id="export-data" type="button">Export backup</button><button id="export-pre-v2" type="button" hidden>Export pre-v2 backup</button><label class="button-label">Import backup<input id="import-data" type="file" accept="application/json,.json" hidden></label></div>
+    </section>
+    <section id="connection-section">
+      <h3>Connection</h3>
+      <p id="connection-summary">Vault connections keep your GitHub token encrypted. Use the advanced options below only for a manual connection.</p>
+      <p id="connection-result" role="status"></p>
+      <p class="field-help">See <a href="README.md" target="_blank" rel="noopener">setup instructions</a> for the private repository layout.</p>
+    </section>
+    <details id="advanced-connection"><summary>Advanced: connect with a token</summary>
+      <form id="settings-form">
+        <p>Manual connections store a token on this device. Normal vault unlocking never does.</p>
+        <div class="form-grid"><label>GitHub owner<input name="owner" autocomplete="off" placeholder="your GitHub username" value=""></label><label>Private repository<input name="repo" required value="reading-data" autocomplete="off"></label></div>
+        <label>Branch<input name="branch" required value="main" autocomplete="off"></label>
+        <label>Fine-grained access token<input name="token" type="password" autocomplete="off" spellcheck="false" placeholder="Access token"></label>
+        <p class="field-help">Grant Contents read and write on the private data repository. This advanced token is stored in localStorage. Use a trusted device; exports never contain it.</p>
+        <div class="dialog-actions"><button id="test-connection" type="button">Test connection</button><button type="submit" class="primary">Save & connect</button></div>
+      </form>
+    </details>
+  </dialog>
+  <dialog id="help-dialog" aria-labelledby="help-title">
+    <header class="dialog-header"><div><span class="section-eyebrow">LESS REACHING, MORE READING</span><h2 id="help-title">Keyboard shortcuts</h2></div><button data-close aria-label="Close shortcuts">×</button></header>
+    <dl class="shortcut-list">
+      <dt><kbd>j</kbd> / <kbd>k</kbd></dt><dd>Next / previous article in the library</dd>
+      <dt><kbd>Enter</kbd></dt><dd>Read the focused article</dd>
+      <dt><kbd>r</kbd></dt><dd>Toggle Finished / Reading</dd>
+      <dt><kbd>s</kbd></dt><dd>Toggle Keeper</dd>
+      <dt><kbd>h</kbd></dt><dd>Highlight selected source text</dd>
+      <dt><kbd>n</kbd></dt><dd>Focus Your notes</dd>
+      <dt><kbd>/</kbd></dt><dd>Search the library</dd>
+      <dt><kbd>Esc</kbd></dt><dd>Close an overlay, menu or reader</dd>
+      <dt><kbd>?</kbd></dt><dd>Open this guide</dd>
+    </dl>
+    <p>Shortcuts stay quiet while you are typing. Automatic changes offer Undo for six seconds. Notes and highlights are saved locally first, then synced to your private repository.</p>
+  </dialog>
+</body>
+</html>

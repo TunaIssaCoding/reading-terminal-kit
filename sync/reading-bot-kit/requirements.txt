@@ -1,0 +1,4 @@
+markdown
+beautifulsoup4
+markdownify
+playwright  # only for PDFs; also needs Chrome (or `playwright install chromium`) and poppler-utils

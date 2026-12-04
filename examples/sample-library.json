@@ -1,0 +1,56 @@
+{
+ "format": "reading-terminal-library",
+ "version": 1,
+ "library": [
+  {
+   "id": "https://example.org/the-notebook-with-a-wide-margin",
+   "url": "https://example.org/the-notebook-with-a-wide-margin",
+   "title": "The Notebook With a Wide Margin",
+   "author": "Lena Orin (fictional)",
+   "created_at": "2026-06-10T00:00:00Z",
+   "source": "web",
+   "source_label": "Saltmere Review (fictional)",
+   "source_type": "article",
+   "summary": "A fictional instrument maker keeps her doubts beside her measurements, and finds questions are the best way back into an idea.",
+   "tags": [
+    "writing & literature",
+    "note-taking"
+   ],
+   "body_markdown": "An invented instrument maker kept a notebook with an unusually wide margin.[^1] The centre held measurements, sketches and instructions. The margin held doubts.\n\n## Why the margin mattered\n\nShe wrote questions beside the observation that prompted them, instead of gathering every uncertainty at the back of the book. It made the page look less finished, but it made her reasoning much easier to revisit.\n\n> A margin is a place to keep a question near its evidence.\n\n## What she learned\n\nYears later, the questions were what brought her back into old work. The answers had gone stale; the questions had not.\n\n[^1]: This sample article is fictional, written to show how Reading Terminal displays headings, quotes and footnotes."
+  },
+  {
+   "id": "https://x.com/example/status/1",
+   "url": "https://x.com/example/status/1",
+   "title": "Saving the reason, not just the link",
+   "title_is_generated": true,
+   "author": "A Fictional Reader",
+   "handle": "@example",
+   "created_at": "2026-06-12T00:00:00Z",
+   "source": "x",
+   "source_label": "X post",
+   "source_type": "x_post",
+   "summary": "A short fictional post about writing down why you saved something.",
+   "tags": [
+    "living well",
+    "note-taking"
+   ],
+   "body_markdown": "The best bookmarking habit I know: write one sentence on *why* you saved it. Six months later, the link is useless without the reason."
+  },
+  {
+   "id": "https://example.org/papers/margins-as-memory",
+   "url": "https://example.org/papers/margins-as-memory",
+   "title": "Margins as Memory: A Field Study of Annotated Notebooks",
+   "author": "Rue Fen and Tavi Moss (fictional)",
+   "created_at": "2026-05-02T00:00:00Z",
+   "source": "papers",
+   "source_label": "Paper",
+   "source_type": "paper",
+   "summary": "A fictional study finds readers who write questions beside a passage recall why it mattered more often.",
+   "tags": [
+    "psychology",
+    "memory"
+   ],
+   "body_markdown": "## Abstract\n\nThis fictional study followed forty readers for twelve weeks. Readers who wrote a question beside a passage recalled their reason for saving it far more often than readers who only highlighted.\n\n## Method\n\nHalf the readers wrote questions in the margin; half underlined. After twelve weeks, both groups saw the passages again.\n\n## Result\n\nThe margin group named a reason for most passages. The underline group named a reason for few."
+  }
+ ]
+}
