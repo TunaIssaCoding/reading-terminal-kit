@@ -56,3 +56,7 @@ host the folder anywhere that serves static files, or fork it and turn on GitHub
 - [DESIGN.md](DESIGN.md): how the modules fit together.
 - [tools/make_library.py](tools/make_library.py): the library-file maker.
 - Run the tests with `node tests/index.mjs`.
+
+## License
+
+MIT: use it, change it, share it. See [LICENSE](LICENSE).
